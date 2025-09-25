@@ -39,6 +39,11 @@
        01  WRK-CONTADOR-VALIDO   PICTURE 9(03) USAGE COMP.
        01  WRK-CONTADOR-NVALIDO  PICTURE 9(03) USAGE COMP.   
 
+      *------------ VARIAVEIS DE TEMPO
+       01 TS1             PIC X(26) VALUE "2025-01-01 10:00:00.0000".
+       01 TS2             PIC X(26) VALUE "2025-01-01 09:30:00.0000".
+       01 DURACAO         PIC X(26) VALUE SPACES.
+
        PROCEDURE             DIVISION.
        0100-PRINCIPAL        SECTION.
            PERFORM  0200-INICIAR. 
@@ -51,6 +56,8 @@
        
       *----------------------- INICIAR
        0200-INICIAR          SECTION.
+
+           
              OPEN INPUT  EARQCLI.
              OPEN OUTPUT SARQCLI.
 
@@ -76,6 +83,10 @@
       *----------------------- PROCESSAR
        0300-PROCESSAR        SECTION.
                
+           SUBTRACT TS2 FROM TS1 GIVING DURACAO.
+
+           DISPLAY 'DURACAO: ' DURACAO.
+
              ADD 1 TO WRK-CONTADOR.
 
             IF REG-SALDO GREATER THAN OR EQUAL  5000  AND 
